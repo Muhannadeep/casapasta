@@ -192,6 +192,7 @@ body.outmode footer{text-align:center;color:#8A94A3;font-size:12px;padding:10px 
 .kbd{padding:12px 14px 4px;text-align:center}.kbd h3{margin:0;font:700 17px/1.3 var(--disp);color:#0E1A2B}.kbd p{margin:4px 0 0;color:#5B6778;font-size:13px}
 .knum{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px 12px}.knum div{background:#F8F9FB;border-radius:10px;padding:8px 4px;text-align:center;display:grid;gap:2px}
 .knum i{color:#111;font-size:13px}.knum b{font:700 15px/1.2 var(--disp);color:#0E1A2B}.knum small{color:#5B6778;font-size:11px}
+.kfol{margin:0 12px 10px;display:grid;gap:4px;text-align:center;font-size:13px;color:#5B6778}.kfol i{color:#111;font-size:12px}.kfol span b{font:700 14px var(--disp);color:#0E1A2B}.kfol em{font-style:normal;font-size:12px;background:#F8F9FB;border-radius:8px;padding:5px 4px}.kfol em.up{background:#e8f8ef;color:#17693c}
 .kad{margin:2px 12px 14px;margin-top:auto;display:flex;justify-content:center;align-items:center;min-height:40px;border-radius:999px;background:#0E1A2B;color:#fff;text-decoration:none;font:600 14px var(--disp)}.kad:hover{background:#333}.kad.off{background:#EEF1F5;color:#8A94A3;font-weight:500;font-size:13px}
 @media(max-width:640px){.kgrid{grid-template-columns:1fr 1fr;gap:10px}.kph{height:110px}.kav{width:76px;height:76px}.knum{gap:4px;padding:8px}.knum b{font-size:13px}.knum small{font-size:10px}.kst{font-size:10px;top:auto;bottom:6px;inset-inline-end:auto;left:50%;transform:translateX(-50%);white-space:nowrap}.kav{margin-bottom:14px}}
 @media print{.kgrid{grid-template-columns:repeat(3,1fr);gap:8px}.kc{break-inside:avoid}.kph{height:100px}.kav{width:70px;height:70px}}
@@ -229,6 +230,7 @@ const stOf=r=>r.st==='done'||r.st==='no'?r.st:(r.st==='wait'||r.st==='late'?'wai
 const hasOut=d=>(d.res||[]).some(r=>stOf(r)==='done');
 const dKey=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const tAr=t=>{const d=new Date(t),k=dKey(t);const hm=d.toLocaleTimeString('ar-SA-u-nu-latn',{hour:'numeric',minute:'2-digit'});return (k===dKey(Date.now())?'اليوم':k===dKey(Date.now()-864e5)?'أمس':d.toLocaleDateString('ar-SA-u-nu-latn',{day:'numeric',month:'long'}))+' '+hm};
+const folHTML=(r,on)=>{const f=N(r.fol),f0=N(r.fol0);if(!f)return '';const g=f-f0;return `<div class="kfol"><span><i class="fa-solid fa-users" aria-hidden="true"></i> <b>${fmt(f)}</b> متابع</span>${on&&f0?`<em class="${g>0?'up':''}">${g>0?`<b dir="ltr">+${g.toLocaleString('en-US')}</b> متابع منذ الإعلان`:g<0?`<b dir="ltr">-${(-g).toLocaleString('en-US')}</b> متابع منذ الإعلان`:'بدون تغيير منذ الإعلان'}</em>`:''}</div>`};
 const engOf=r=>N(r.likes)+N(r.comments)+N(r.shares)+N(r.saves);
 function ring(v,goal){const f=Math.min(1,v/goal),R=62,C=2*Math.PI*R;return `<svg width="150" height="150" viewBox="0 0 160 160" role="img" aria-label="وصلنا ${Math.round(v/goal*100)}% من الهدف"><circle r="${R}" cx="80" cy="80" fill="none" stroke="#EEF1F5" stroke-width="16"/><circle r="${R}" cx="80" cy="80" fill="none" stroke="var(--brand)" stroke-width="16" stroke-linecap="round" stroke-dasharray="${f*C} ${C}" transform="rotate(-90 80 80)"/><text x="80" y="76" text-anchor="middle" style="font:700 28px var(--disp);fill:#0E1A2B">${Math.round(v/goal*100)}%</text><text x="80" y="100" text-anchor="middle" style="font:12px var(--txt);fill:#5B6778">من الهدف</text></svg>`}
 function donut(parts,center,sub){const tot=parts.reduce((a,p)=>a+p.v,0)||1,R=62;let off=0;
@@ -292,6 +294,7 @@ function outputsHTML(d){
     ${list.map(r=>{const s=stOf(r),x=IM[r.id]||{},on=s==='done',L=on&&safe(r.link);return `<article class="kc cs-${s}" data-at="${on&&r.at?r.at:0}" data-id="${esc(r.id)}"><div class="kph"><div class="kav">${r.a?`<img src="${blob(r.a)}" alt="" loading="lazy">`:esc((r.n||'؟')[0])}</div><span class="cst ${ST[s][1]} kst">${ST[s][0]}</span></div>
     <div class="kbd"><h3>${esc(r.n)}</h3><p>${ic(r.plat||(x.plats||[])[0])} ${esc([r.plat||(x.plats||[])[0],x.city].filter(Boolean).join(' · '))}</p></div>
     <div class="knum">${[['views','المشاهدات','fa-eye'],['likes','الإعجابات','fa-heart'],['comments','التعليقات','fa-comment']].map(([k,t,i])=>`<div><i class="fa-solid ${i}" aria-hidden="true"></i><b>${on?fmt(r[k]):'—'}</b><small>${t}</small></div>`).join('')}</div>
+    ${folHTML(r,on)}
     ${L?`<a class="kad" href="${esc(L)}" target="_blank" rel="noopener">شاهد الإعلان ↗</a>`:`<span class="kad off">${on?'رابط الإعلان قريبًا':'الإعلان بعد النشر'}</span>`}</article>`}).join('')}
    </div></section>
   </div></div>`}
