@@ -133,7 +133,7 @@ export function party(v){const toast=el(`<div class="fx-toast" role="status"><b>
 function story(X){const{d,rows,P,fol,views,E}=X,best=[...P].sort((a,b)=>N(b.views)-N(a.views))[0],eng=P.reduce((a,r)=>a+engOf(r),0),mc=Math.max(1,...E.map(e=>e.n));
   const top=[...rows].filter(r=>r.a).sort((a,b)=>N(b.fol)-N(a.fol)).slice(0,30);
   const S=[['#5A0000',`<div class="fx-logos"><img src="casa_logo.png" alt="كازاباستا"><img src="deep_mark.png" alt="DEEP"></div><h2>${esc(d.cp?.title||'حملة كازا باستا')}</h2><p>قصة الحملة بالأرقام</p>`],
-   ['#ed4300',`<p>مجموع متابعين مؤثرين الحملة</p><div class="n" data-n="${fol}">0</div><h2>متابع</h2>`],
+   ['#ed4300',`<p>مجموع متابعين مؤثرين الحملة</p><div class="n pl" data-n="${fol}">0</div><h2>متابع</h2>`],
    ['#0E1A2B',`<h2>${rows.length} مؤثر</h2><div class="fx-wall">${top.map(r=>`<img src="${blob(r.a)}" alt="">`).join('')}</div><p>كلهم في حملة وحدة</p>`],
    ['#7a1408',`<h2>من ${E.length} مناطق</h2><div class="fx-sb">${E.map(e=>`<div><span>${esc(e.c)}</span><b>${e.n}</b><s style="width:${Math.max(4,e.n/mc*100)}%"></s></div>`).join('')}</div>`]];
   if(P.length){S.push(['#0E1A2B',`<p>نشر ${P.length} من ${rows.length} مؤثر، ووصلنا</p><div class="n" data-n="${views}">0</div><h2>مشاهدة</h2><p>${num(eng)} تفاعل</p>`]);
