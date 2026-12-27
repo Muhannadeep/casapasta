@@ -27,38 +27,26 @@ function mount(box,setup,onFail){let api,rn,raf=0,vis=false,dead=false,starting=
   stops.push(()=>{dead=true;io.disconnect();ro.disconnect();removeEventListener('pointerup',up);removeEventListener('pointercancel',up);cancelAnimationFrame(raf);if(rn){rn.dispose();rn.forceContextLoss()}});
 }
 
-/* 1 — طبق الباستا */
-function bowl(frac){return t=>{
-  const scene=new t.Scene(),cam=new t.PerspectiveCamera(32,1,.1,50),g=new t.Group();scene.add(g);
-  scene.add(new t.HemisphereLight(0xfff1dd,0x6b1408,2.1));
-  const k=new t.DirectionalLight(0xfff4e2,3.4);k.position.set(3,6,4);scene.add(k);const b=new t.DirectionalLight(0xff8a4a,1.6);b.position.set(-4,2,-3);scene.add(b);
-  const prof=[[0,-.02],[.7,-.02],[.78,.05],[1.25,.3],[1.62,.68],[1.86,1.04],[2.02,1.1],[2.04,1.16],[1.84,1.14],[1.56,.76],[1.18,.42],[.7,.2],[0,.16]].map(p=>new t.Vector2(...p));
-  g.add(new t.Mesh(new t.LatheGeometry(prof,72),new t.MeshStandardMaterial({color:0xfffaf2,roughness:.28,side:t.DoubleSide})));
-  const rim=new t.Mesh(new t.TorusGeometry(1.95,.045,12,90),new t.MeshStandardMaterial({color:0xc43d2a,roughness:.35}));rim.rotation.x=Math.PI/2;rim.position.y=1.15;g.add(rim);
-  // كل الخيوط في شكل واحد، ونظهر منها بقدر نسبة النشر
-  const R=rnd(77),TOT=150,SEG=72,RAD=6,pos=[],nor=[],idx=[],col=[],cA=new t.Color(0xf6c54e),cB=new t.Color(0xe9a02c),c=new t.Color();
-  const top=u=>.36+u*1.5,wide=u=>u<.45?1.0+u*1.35:1.6*Math.sqrt(Math.max(0,1-Math.pow((u-.45)/.62,2)))+.12;
-  for(let i=0;i<TOT;i++){const u=i/TOT,a0=R()*6.28,dir=R()<.5?-1:1,turn=1+R()*1.1,W=wide(u),off=R()*.42*W,oa=R()*6.28,r0=(W-off)*(.5+R()*.5),tx=(R()-.5)*.35,tz=(R()-.5)*.35,p1=R()*6.28,pts=[];
-    for(let j=0;j<=14;j++){const q=j/14,a=a0+dir*q*turn*6.28,r=r0*(.78+.22*Math.sin(q*7+p1)),x=Math.cos(a)*r+Math.cos(oa)*off,z=Math.sin(a)*r+Math.sin(oa)*off;pts.push(new t.Vector3(x,top(u)+x*tx+z*tz+Math.sin(q*11+p1)*.07-(x*x+z*z)*.1*u,z))}
-    const geo=new t.TubeGeometry(new t.CatmullRomCurve3(pts),SEG,.052,RAD),base=pos.length/3;c.copy(cA).lerp(cB,R());
-    pos.push(...geo.attributes.position.array);nor.push(...geo.attributes.normal.array);for(let v=0;v<geo.attributes.position.count;v++)col.push(c.r,c.g,c.b);for(const n of geo.index.array)idx.push(n+base);geo.dispose()}
-  const bg=new t.BufferGeometry();bg.setAttribute('position',new t.Float32BufferAttribute(pos,3));bg.setAttribute('normal',new t.Float32BufferAttribute(nor,3));bg.setAttribute('color',new t.Float32BufferAttribute(col,3));bg.setIndex(idx);
-  const past=new t.Mesh(bg,new t.MeshStandardMaterial({vertexColors:true,roughness:.42}));past.frustumCulled=false;g.add(past);
-  const per=idx.length/TOT,want=Math.round(16+frac*(TOT-16));let have=calm?want:0;
-  // طماطم وريحان فوق الباستا
-  const level=()=>top(have/TOT),tops=new t.Group();g.add(tops);const red=new t.MeshStandardMaterial({color:0xd6281a,roughness:.22}),gr=new t.MeshStandardMaterial({color:0x3f8f35,roughness:.6,side:t.DoubleSide});
-  [[.45,.3],[-.5,.15],[.05,-.5]].forEach(([x,z])=>{const m=new t.Mesh(new t.SphereGeometry(.2,24,18),red);m.position.set(x,.12,z);tops.add(m)});
-  const ls=new t.Shape();ls.moveTo(0,0);ls.quadraticCurveTo(.2,.16,0,.5);ls.quadraticCurveTo(-.2,.16,0,0);
-  for(let i=0;i<4;i++){const m=new t.Mesh(new t.ShapeGeometry(ls,10),gr);m.rotation.set(-1.15,0,0);const h=new t.Group();h.add(m);h.rotation.y=i*1.57+.4;h.position.y=.16;tops.add(h)}
-  // حبات بيني تطفو حول الطبق
-  const pm=new t.MeshStandardMaterial({color:0xf3bb45,roughness:.45,side:t.DoubleSide}),fl=[];
-  for(let i=0;i<9;i++){const m=new t.Mesh(new t.CylinderGeometry(.095,.095,.48,18,1,true),pm);const a=i/9*6.28;m.userData={a,r:2.45+R()*.5,y:.7+R()*1.9,s:.4+R()*.7};m.rotation.set(R()*3,R()*3,R()*3);scene.add(m);fl.push(m)}
-  let vy=.25,rx=0,ry=0;
-  return{scene,cam,fit:a=>{const z=a<1.05?10.6/Math.max(.62,a):10.2;cam.position.set(0,z*.5,z*.88);cam.lookAt(0,.95,0)},
-   tick(s,dt,d){if(have<want)have=Math.min(want,have+dt*(want/1.8));bg.setDrawRange(0,Math.floor(have)*per);tops.position.y=level()+.05;
-    if(d.dx){vy=d.dx*.35;d.dx=0}vy+=(.25-vy)*Math.min(1,dt*1.5);if(!calm)g.rotation.y+=vy*dt;else g.rotation.y+=0;
-    rx+=((-d.py*.1)-rx)*.06;ry+=((d.px*.12)-ry)*.06;g.rotation.x=rx;g.rotation.z=-ry;
-    fl.forEach(m=>{const q=m.userData,a=q.a+s*.12;m.position.set(Math.cos(a)*q.r,q.y+Math.sin(s*q.s+q.a)*.16,Math.sin(a)*q.r*.8);if(!calm){m.rotation.x+=dt*q.s*.6;m.rotation.z+=dt*q.s*.4}})}}}}
+/* 1 — شعار العميل مجسم */
+function logo3(name){return async(t,rn)=>{
+  rn.toneMapping=t.NoToneMapping; // عشان ألوان الشعار تطلع نفسها بالضبط
+  const D=(await import(`./${name}3d.js`)).default,casa=name==='casa';
+  const scene=new t.Scene(),cam=new t.PerspectiveCamera(30,1,.1,50),g=new t.Group();scene.add(g);
+  scene.add(new t.HemisphereLight(0xffffff,0xd8c4ba,2.1));
+  const k=new t.DirectionalLight(0xffffff,1.25);k.position.set(2.5,4,6);scene.add(k);const bk=new t.DirectionalLight(0xffffff,1.1);bk.position.set(-3,2,-6);scene.add(bk);const sh=new t.PointLight(0xffffff,7,14);scene.add(sh);
+  const pts=a=>{const o=[];for(let i=0;i<a.length;i+=2)o.push(new t.Vector2(a[i],a[i+1]));return o};
+  // كل طبقة تنبني من حدود الشعار وتطلع من الجهتين
+  const layer=(L,color,depth,bevel,rough,z=0)=>{const m=new t.MeshStandardMaterial({color,roughness:rough,metalness:.05});
+    return L.map(([o,h])=>{const s=new t.Shape(pts(o));s.holes=h.map(x=>new t.Path(pts(x)));const geo=new t.ExtrudeGeometry(s,{depth,bevelEnabled:true,bevelThickness:bevel,bevelSize:bevel*.7,bevelOffset:-bevel*.7,bevelSegments:4,curveSegments:1});geo.translate(0,0,z-depth/2);const q=new t.Mesh(geo,m);g.add(q);return q})};
+  if(casa){layer(D.base,0xffffff,.3,.05,.5);layer(D.ink,0x5a0000,.5,.035,.3)}
+  else{layer(D.red,0xe8262a,.16,.03,.4,-.3).forEach((m,i)=>m.userData.i=i+1);layer(D.card,0xee5d20,.3,.05,.42);layer(D.white,0xffffff,.56,.035,.35)}
+  const fly=g.children.filter(m=>m.userData.i);let vy=0,yaw=calm?-.35:-2.6,s0=0;
+  return{scene,cam,fit:a=>{const z=a<.95?8.6/Math.max(.5,a):9;cam.position.set(0,.15,z);cam.lookAt(0,0,0)},
+   tick(s,dt,d){s0||=s;if(d.dx){vy=d.dx*.6;yaw+=d.dx*.011;d.dx=0}
+    // يتمايل قدام العميل، ولو لفّه بيده يرجع لوجهه لحاله
+    if(!calm&&!d.on){yaw+=vy*dt;vy*=Math.max(0,1-dt*2.2);const to=Math.round(yaw/6.2832)*6.2832+Math.sin((s-s0)*.8)*.5;yaw+=(to-yaw)*Math.min(1,dt*1.5)}
+    g.rotation.y=yaw;g.rotation.x=calm?0:Math.sin(s*.6)*.06;g.position.y=calm?0:Math.sin(s*1.1)*.07;
+    fly.forEach(m=>{m.position.z=calm?0:Math.sin(s*1.3+m.userData.i*2)*.08});sh.position.set(calm?2:Math.sin(s*.9)*3.4,1.4,3.6)}}}}
 
 /* 2 — كرة المؤثرين */
 function globe(rows,any,pick){return async(t,rn)=>{
@@ -154,9 +142,9 @@ function init(d){stops.forEach(f=>f());stops=[];
   const rows=d.res||[],IM={};(d.inf||[]).forEach(x=>IM[x.id]=x);const P=rows.filter(r=>stOf(r)==='done'),fol=rows.reduce((a,r)=>a+N(r.fol),0),views=P.reduce((a,r)=>a+N(r.views),0),fr=P.length/(rows.length||1);
   const M={};rows.forEach(r=>{let c=IM[r.id]?.city||'';if(['الدمام','الخبر','الظهران'].includes(c))c='الشرقية';if(!SA_P[c])return;const o=M[c]??={c,n:0,w:0};o.n++;if(stOf(r)==='done')o.w+=N(r.views)});
   const E=Object.values(M).sort((a,b)=>b.n-a.n);E.forEach(e=>e.v=views?e.w:e.n);const X={d,rows,P,fol,views,E},play=()=>story(X);
-  // الواجهة: الرقم الكبير والطبق
-  const st=el(`<section class="fx-stage" id="o-bowl" aria-label="حجم الحملة"><div class="fx-txt"><div><div class="fx-big">0</div><div class="fx-lbl">متابع لمؤثرين حملتكم</div></div><p>مجموع متابعين ${rows.length} مؤثر اخترناهم لكازا باستا.</p><div class="fx-fill"><span>${P.length?`امتلأ الطبق ${Math.round(fr*100)}%، نشر ${P.length} من ${rows.length}`:'الطبق يمتلئ مع كل مؤثر ينشر'}</span><div><s style="width:${fr*100}%"></s></div></div><button class="fx-btn" type="button"><i class="fa-solid fa-play" aria-hidden="true"></i> شاهد قصة الحملة</button></div><div class="fx-cv" role="img" aria-label="طبق باستا ثلاثي الأبعاد يمتلئ حسب نسبة النشر"></div></section>`);
-  document.getElementById('o-top').after(st);count(st.querySelector('.fx-big'),fol);st.querySelector('.fx-btn').onclick=play;const bc=st.querySelector('.fx-cv');mount(bc,bowl(fr),()=>bc.remove());
+  // الواجهة: الرقم الكبير والشعار
+  const st=el(`<section class="fx-stage" id="o-bowl" aria-label="حجم الحملة"><div class="fx-txt"><div><div class="fx-big">0</div><div class="fx-lbl">متابع لمؤثرين حملتكم</div></div><p>مجموع متابعين ${rows.length} مؤثر اخترناهم لكازا باستا.</p><div class="fx-fill"><span>${P.length?`اكتمل من الحملة ${Math.round(fr*100)}%، نشر ${P.length} من ${rows.length}`:'حملتكم تكبر مع كل مؤثر ينشر'}</span><div><s style="width:${fr*100}%"></s></div></div><button class="fx-btn" type="button"><i class="fa-solid fa-play" aria-hidden="true"></i> شاهد قصة الحملة</button></div><div class="fx-cv" role="img" aria-label="شعار كازاباستا مجسم ثلاثي الأبعاد"></div></section>`);
+  document.getElementById('o-top').after(st);count(st.querySelector('.fx-big'),fol);st.querySelector('.fx-btn').onclick=play;const bc=st.querySelector('.fx-cv');mount(bc,logo3('casa'),()=>bc.remove());
   // الكرة
   const gl=el(`<section class="fx-globe" id="o-globe"><div class="fx-gh"><h2>مؤثرين الحملة</h2><p>لف الكرة واضغط على أي صورة. الصورة الأكبر متابعينها أكثر.</p></div><div class="fx-cv" role="img" aria-label="كرة ثلاثية الأبعاد فيها صور ${rows.length} مؤثر، وبياناتهم كاملة في قسم أرقام كل مؤثر"></div><div class="fx-card" aria-live="polite" hidden></div></section>`),cd=gl.querySelector('.fx-card'),gc=gl.querySelector('.fx-cv');
   const pick={open(r){const x=IM[r.id]||{},on=stOf(r)==='done',ac=acc(x),ad=on&&safe(r.link);

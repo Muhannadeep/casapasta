@@ -241,7 +241,7 @@ function donut(parts,center,sub){const tot=parts.reduce((a,p)=>a+p.v,0)||1,R=62;
 function podium(R,k,unit,tot){if(!R.length)return '<p class="cempty">تطلع هنا أول ما تنزل الأرقام.</p>';const t3=R.slice(0,3),M=['🥇','🥈','🥉'];
   return `<div class="cpod">${[1,0,2].filter(i=>t3[i]).map(i=>{const r=t3[i];return `<div class="cpd cpd${i+1}"><div class="cph">${r.a?`<img src="${blob(r.a)}" alt="">`:`<span>${esc((r.n||'؟')[0])}</span>`}<b>${i+1}</b></div><strong>${esc(r.n)}</strong><small><b>${fmt(N(r[k]??engOf(r)))}</b> ${unit}${tot?`<i>${Math.round(N(r[k]??engOf(r))/tot*100)}%</i>`:''}</small><div class="cbase">${M[i]}</div></div>`}).join('')}</div>`}
 function dayChart(R){const by={};R.forEach(r=>{const lg=Array.isArray(r.vlog)&&r.vlog.length?r.vlog:(N(r.views)?[{d:dKey(r.at||Date.now()),v:N(r.views)}]:[]);lg.forEach(x=>{by[x.d]=(by[x.d]||0)+N(x.v)})});
-  const ks=Object.keys(by).sort();if(!ks.length)return '<p class="cempty">يتعبّى أول ما تبدأ المشاهدات.</p>';
+  const ks=Object.keys(by).sort();if(!ks.length)return '<p class="cempty">أول مشاهدة قريبة، ومن هنا بتشوفون حملتكم تكبر يوم بعد يوم.</p>';
   const d0=new Date(ks[0]+'T00:00:00'),last=new Date(Math.max(new Date(ks[ks.length-1]+'T00:00:00'),new Date(dKey(Date.now())+'T00:00:00')));let n=Math.round((last-d0)/864e5)+1;n=Math.max(7,Math.min(n,90));
   const Y=[...Array(n)].map((_,i)=>by[dKey(+d0+i*864e5)]||0),mx=Math.max(1,...Y),W=640,H=250,pl=20,pr=62,pt=14,pb=40,iw=W-pl-pr,ih=H-pt-pb;
   const nice=(()=>{const p=Math.pow(10,Math.floor(Math.log10(mx))),f=mx/p;return (f<=1?1:f<=2?2:f<=5?5:10)*p})(),X=i=>W-pr-(n===1?iw/2:i*iw/(n-1)),Yp=v=>pt+ih-(v/nice)*ih;
