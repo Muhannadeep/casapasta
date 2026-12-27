@@ -205,6 +205,7 @@ body.outmode footer{text-align:center;color:#8A94A3;font-size:12px;padding:10px 
 .pdfbtn{margin-inline-start:auto;min-height:46px;border-radius:999px;border:0;background:var(--brand);color:#060606;padding:0 20px;font:600 15px/1 var(--disp);cursor:pointer}
 .pdfbtn:disabled{opacity:.6;cursor:wait}.pdfmsg{color:var(--mut);font-size:13px;align-self:center}
 </style>
+<link rel="stylesheet" href="fx.css">
 </head>
 <body>
 <main class="wrap" id="app"><p class="msg">جاري التحميل…</p></main>
@@ -335,6 +336,7 @@ function render(d){
   document.getElementById('app').innerHTML=outputsHTML(d)+`<footer>DEEP Campaign · deepcampaigns.com</footer>`;
   document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const t=document.getElementById(b.dataset.go);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});document.querySelectorAll('[data-go]').forEach(x=>x.classList.toggle('on',x===b))});
   tickClock();wireFx();
+  window.__cp=d;dispatchEvent(new Event('cp:ready'));
 }
 document.addEventListener('error',e=>{const im=e.target;if(im.tagName!=='IMG'||!/\/img\//.test(im.src))return;const b=im.closest('.kc,.cpd'),h=b&&b.querySelector('h3,strong');if(h){const t=document.createElement('span');t.textContent=h.textContent[0]||'؟';im.replaceWith(t)}else im.remove()},true);
 fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(render).catch(()=>{document.getElementById('app').innerHTML='<p class="msg">ما قدرنا نفتح الصفحة، حدّثها بعد شوي.</p>'});
@@ -344,5 +346,6 @@ t.textContent=n.toLocaleTimeString('ar-SA-u-nu-latn',{hour:'numeric',minute:'2-d
 dd.textContent=n.toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{weekday:'long',year:'numeric',month:'long',day:'numeric',timeZone:'Asia/Riyadh'});}
 setInterval(tickClock,1000);
 </script>
+<script type="module" src="fx.js"></script>
 </body>
 </html>

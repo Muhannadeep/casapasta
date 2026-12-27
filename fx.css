@@ -1,0 +1,51 @@
+/* إضافات إبداعية لصفحة كازا باستا — لا تغيّر أي شي موجود */
+.fx-stage{position:relative;overflow:hidden;border-radius:18px;background:radial-gradient(120% 130% at 18% 45%,#9c1f12 0,#5A0000 52%,#340000 100%);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;min-height:430px}
+.fx-txt{padding:32px 32px 32px 0;display:grid;gap:14px;justify-items:start;position:relative;z-index:2}
+.fx-txt p{margin:0;line-height:1.7;color:#FFE3D6;font-size:16px}
+.fx-big{font:800 clamp(38px,5vw,62px)/1.05 var(--disp);direction:ltr;font-variant-numeric:tabular-nums;color:#fff}
+.fx-lbl{font:600 20px/1.5 var(--disp);color:#FFCF00}
+.fx-fill{width:100%;max-width:360px;display:grid;gap:8px;font-size:14px;color:#FFE3D6}
+.fx-fill div{height:10px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden}.fx-fill s{display:block;height:100%;background:#FFCF00;border-radius:9px;transition:width 1.4s}
+.fx-btn{font:600 15px/1 var(--disp);border:0;cursor:pointer;background:#fff;color:#5A0000;border-radius:999px;min-height:46px;padding:0 22px;display:inline-flex;gap:10px;align-items:center}
+.fx-btn:hover{background:#FFCF00}
+.fx-cv{position:relative;min-width:0;align-self:stretch;min-height:380px;cursor:grab;touch-action:pan-y}.fx-cv:active{cursor:grabbing}
+.fx-cv canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.fx-globe{position:relative;overflow:hidden;border-radius:18px;background:#0E1A2B;color:#fff;height:600px}
+.fx-globe .fx-cv{position:absolute;inset:0}
+.fx-gh{position:absolute;z-index:2;top:22px;inset-inline:24px;pointer-events:none}.fx-gh h2{margin:0;font:700 20px var(--disp)}.fx-gh p{margin:4px 0 0;font-size:14px;color:#B9C3D1}
+.fx-card{position:absolute;z-index:3;bottom:20px;inset-inline-start:20px;width:min(330px,calc(100% - 40px));background:#fff;color:#0E1A2B;border-radius:18px;padding:16px;display:grid;gap:12px;box-shadow:0 18px 50px rgba(0,0,0,.4);animation:fxup .35s ease-out}
+.fx-card[hidden]{display:none}@keyframes fxup{from{transform:translateY(24px);opacity:0}}
+.fx-ch{display:flex;gap:12px;align-items:center;padding-inline-end:36px}.fx-ch img,.fx-ch .fx-i{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none;background:#EEF1F5;display:grid;place-items:center;font:700 24px var(--disp)}
+.fx-ch h3{margin:0;font:700 18px/1.4 var(--disp)}.fx-ch p{margin:0;color:#5B6778;font-size:13px}
+.fx-cn{display:flex;gap:8px}.fx-cn div{flex:1;background:#F4F6F9;border-radius:12px;padding:9px 11px;display:grid}.fx-cn b{font:700 16px var(--disp)}.fx-cn small{color:#5B6778;font-size:12px}
+.fx-ca{display:flex;gap:8px;flex-wrap:wrap}.fx-ca a{flex:1;text-align:center;min-height:44px;display:grid;place-items:center;border-radius:999px;background:#0E1A2B;color:#fff;text-decoration:none;font:600 14px var(--disp);padding:0 12px}.fx-ca a.ad{background:#ed4300}
+.fx-x{position:absolute;top:8px;inset-inline-end:8px;width:44px;height:44px;border:0;background:none;font-size:24px;cursor:pointer;color:inherit;line-height:1}
+.fx-map{position:relative;height:400px;border-radius:14px;background:linear-gradient(#EAF1F7,#F8FAFC);overflow:hidden}.fx-map .fx-cv{position:absolute;inset:0}
+.fx-ml{position:absolute;top:0;left:0;pointer-events:none;background:#0E1A2B;color:#fff;border-radius:10px;padding:5px 10px;font:600 13px/1.4 var(--disp);white-space:nowrap;text-align:center}.fx-ml small{display:block;font:500 11px var(--txt);color:#C9D1DC}
+.mwrap .msvg[hidden],.fx-map[hidden]{display:none}
+.phrow.fx-row{perspective:1100px;padding:22px 26px 46px;scroll-snap-type:x proximity}.fx-row .phone{transition:none;will-change:transform;box-shadow:0 22px 34px rgba(14,26,43,.24)}.fx-row .phone:hover{transform:none}
+.fx-soon .phbg{opacity:.55}
+.fx-ms{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.fx-ms li{border-radius:14px;background:#F4F6F9;padding:14px 8px;text-align:center;display:grid;gap:4px;color:#5B6778;font-size:12.5px}.fx-ms b{font:700 18px var(--disp);color:#0E1A2B}.fx-ms li.on{background:#ed4300;color:#fff}.fx-ms li.on b{color:#fff}
+.fx-story{position:fixed;inset:0;z-index:1000;background:#1c0000;display:grid;place-items:center;color:#fff}
+.fx-sc{position:relative;width:min(100vw,calc(100dvh*.5625));height:min(100dvh,calc(100vw*1.95));overflow:hidden;background:#5A0000;user-select:none}
+@media(min-width:700px){.fx-sc{border-radius:22px;height:94dvh;width:calc(94dvh*.5625)}}
+.fx-pr{position:absolute;z-index:5;top:12px;inset-inline:12px;display:flex;gap:5px}.fx-pr i{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.3);overflow:hidden}.fx-pr s{display:block;height:100%;width:0;background:#fff}
+.fx-story .fx-x{z-index:6;top:22px;inset-inline-end:6px;color:#fff}
+.fx-tap{position:absolute;z-index:4;inset-block:70px 0;width:50%;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.fx-tap.n{left:0}.fx-tap.p{right:0}
+.fx-sl{position:absolute;inset:0;padding:80px 28px 48px;display:grid;align-content:center;justify-items:center;text-align:center;gap:18px;animation:fxsl .5s ease-out}@keyframes fxsl{from{transform:scale(1.06);opacity:0}}
+.fx-sl h2{margin:0;font:800 clamp(30px,5vh,46px)/1.35 var(--disp)}.fx-sl p{margin:0;font-size:18px;line-height:1.7;opacity:.92}.fx-sl .n{font:800 clamp(40px,7vh,60px)/1.1 var(--disp);direction:ltr}
+.fx-logos{background:#fff;border-radius:20px;padding:18px 24px;display:flex;gap:18px;align-items:center}.fx-logos img{height:64px;width:auto}
+.fx-wall{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;width:100%}.fx-wall img{width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover}
+.fx-sb{width:100%;display:grid;gap:14px;text-align:start}.fx-sb div{display:grid;grid-template-columns:1fr auto;gap:6px;font:600 18px var(--disp)}.fx-sb s{grid-column:1/-1;height:14px;border-radius:9px;background:#FFCF00;transform-origin:right;animation:fxg 1s ease-out}@keyframes fxg{from{transform:scaleX(0)}}
+.fx-av{width:170px;height:170px;border-radius:50%;object-fit:cover;border:6px solid #FFCF00}
+.fx-conf{position:fixed;inset:0;z-index:1100;pointer-events:none;width:100%;height:100%}
+.fx-toast{position:fixed;z-index:1101;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;color:#0E1A2B;border-radius:24px;padding:30px 40px;text-align:center;box-shadow:0 30px 90px rgba(0,0,0,.35);animation:fxpop .5s cubic-bezier(.2,1.5,.4,1);width:max-content;max-width:calc(100vw - 40px)}@keyframes fxpop{from{transform:translate(-50%,-50%) scale(.5);opacity:0}}
+.fx-toast b{display:block;font:800 38px/1.3 var(--disp);color:#ed4300}.fx-toast span{font-size:17px}
+.fx-spin{width:100%;background:rgba(255,255,255,.1);color:#fff;border:0;border-radius:999px;padding:11px 12px;font:600 14px var(--disp);cursor:pointer;margin-top:auto}.fx-spin+.spdf{margin-top:0!important}.fx-spin:hover{background:rgba(255,255,255,.2)}
+.fx-btn:focus-visible,.fx-x:focus-visible,.fx-spin:focus-visible{outline:3px solid #FFCF00;outline-offset:2px}
+@media(max-width:760px){.fx-stage{grid-template-columns:minmax(0,1fr)}.fx-txt{padding:26px 22px 4px}.fx-cv{min-height:300px}.fx-globe{height:560px}.fx-map{height:340px}.fx-ms{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media print{.fx-globe,.fx-stage .fx-cv,.fx-btn,.fx-map,.fx-story,.fx-conf,.fx-toast{display:none!important}.mwrap .msvg[hidden]{display:block!important}.fx-stage{display:block;min-height:0;color:#111;background:#fff!important;border:1px solid #E6E8EC;padding:0 20px}.fx-big{color:#111}.fx-lbl{color:#5A0000}.fx-txt p,.fx-fill{color:#333}}
+@media(prefers-reduced-motion:reduce){.fx-card,.fx-sl,.fx-toast,.fx-sb s{animation:none}}
+@media(max-width:699px){.fx-sc{width:100%;height:100dvh}}
+.fx-face{position:relative;display:inline-grid;border-radius:50%;text-decoration:none;color:inherit;transition:transform .2s;flex:none}.fx-face:hover{transform:scale(1.06)}.fx-face:focus-visible{outline:3px solid #ed4300;outline-offset:4px}
+.fx-face>i{position:absolute;bottom:0;inset-inline-end:0;width:28px;height:28px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font-size:14px;border:2px solid #fff;z-index:3}.fx-face>i.fa-instagram{background:#E1306C}.fx-ch .fx-face>i{width:24px;height:24px;font-size:12px}
