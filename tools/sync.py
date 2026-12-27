@@ -30,6 +30,9 @@ def load(p):
 
 
 size = lambda f: 'غير معروف' if not f else 'نانو' if f < 1e4 else 'مايكرو' if f < 1e5 else 'ماكرو' if f < 1e6 else 'ميغا'
+# نفس تصحيح الهمزات اللي تعرضه المنصة
+HZ = {"ام": "أم", "ابو": "أبو", "امل": "أمل", "اسماء": "أسماء", "اريج": "أريج", "اثير": "أثير", "احمد": "أحمد", "ابراهيم": "إبراهيم", "اخبار": "أخبار", "اماكن": "أماكن", "افكار": "أفكار", "اروى": "أروى", "امجاد": "أمجاد", "ايمان": "إيمان", "اريام": "أريام", "انس": "أنس", "ارجوان": "أرجوان", "اشواق": "أشواق", "اميرة": "أميرة", "اميره": "أميره", "اسواق": "أسواق", "انمار": "أنمار", "افنان": "أفنان", "ارادة": "إرادة", "افراح": "أفراح", "اسلام": "إسلام", "اكرم": "أكرم", "اماني": "أماني", "اياد": "إياد", "اسامة": "أسامة", "اسامه": "أسامه", "ايمن": "أيمن", "اسيل": "أسيل", "اسراء": "إسراء", "اروي": "أروى", "الاء": "آلاء", "اية": "آية", "ايه": "آية", "امير": "أمير", "امين": "أمين", "اديب": "أديب", "انور": "أنور", "اسعد": "أسعد", "اصيل": "أصيل", "الاخبار": "الأخبار", "الامير": "الأمير", "الاحمد": "الأحمد"}
+fixn = lambda n: re.sub('[\u0600-\u06ff]+', lambda m: HZ.get(m[0], m[0]), str(n or ''))
 https = lambda u: u if isinstance(u, str) and u.startswith('https://') else ''
 
 
@@ -75,13 +78,13 @@ def site(dp, img, *files):
             c['link'] = https(c['link'])
         for k in RKEYS:
             r.pop(k, None)
-        r.update(id=i, n=x['n'], plat=plats[0] if plats else 'منصات أخرى')
+        r.update(id=i, n=fixn(x['n']), plat=plats[0] if plats else 'منصات أخرى')
         r.update(c)
         if r.get('st') not in ('done', 'late', 'no', 'wait'):
             r['st'] = 'wait'
         res.append(r)
         cat = x.get('c') or ''
-        inf.append({'id': i, 'n': x['n'], 'c': '' if cat == 'غير محدد' else cat, 'city': x.get('city') or '', 'size': size(r.get('fol') or f),
+        inf.append({'id': i, 'n': fixn(x['n']), 'c': '' if cat == 'غير محدد' else cat, 'city': x.get('city') or '', 'size': size(r.get('fol') or f),
                     'plats': plats, 'links': links, 'ph': r['a'], 'note': (cp.get('notes') or {}).get(i, '')})
     if need:
         print('NEED_PHOTO', *dict.fromkeys(need))
