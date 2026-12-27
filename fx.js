@@ -165,8 +165,7 @@ function init(d){stops.forEach(f=>f());stops=[];
   // الخريطة. القديمة تطلع فقط لو جهاز الزائر ما يدعم العرض
   const sv=document.querySelector('#o-map .msvg');if(sv&&E.length){const mb=el('<div class="fx-map"><div class="fx-cv" aria-hidden="true"></div></div>');sv.before(mb);sv.toggleAttribute('hidden',true);const mc=mb.firstChild;mount(mc,map3(E,views>0,mc),()=>{mb.remove();sv.toggleAttribute('hidden',false)})}
   phones(rows,IM);faces(rows,P,IM);
-  // محطات المشاهدات
-  document.getElementById('o-chart').before(el(`<section class="cbox"><h2>محطات المشاهدات</h2><ul class="fx-ms">${MS.map(v=>`<li class="${views>=v?'on':''}"><b>${msT(v)}</b>${views>=v?'وصلناها':'مشاهدة'}</li>`).join('')}</ul></section>`));
+  // الاحتفال عند إنجاز جديد
   const m=MS.filter(v=>views>=v).pop();if(m){let s=0;try{s=+localStorage.getItem('fxms')||0}catch{}if(m>s||d.demo){if(!d.demo)try{localStorage.setItem('fxms',m)}catch{}const k=setTimeout(()=>party(m),1200);stops.push(()=>clearTimeout(k))}}
   // القائمة الجانبية
   const nav=document.querySelector('.snav');const nb=el('<button type="button">كرة المؤثرين</button>');nb.onclick=()=>{gl.scrollIntoView({behavior:'smooth'});nav.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===nb))};nav.children[0].after(nb);nav.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>nb.classList.remove('on')));
