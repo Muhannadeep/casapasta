@@ -35,7 +35,8 @@ https = lambda u: u if isinstance(u, str) and u.startswith('https://') else ''
 
 def platform(dp, out):
     d = json.load(open(dp, encoding='utf-8'))
-    json.dump({'at': d.get('folAt', now), 'v': {r['id']: r['fol'] for r in d['res'] if r.get('fol') and r.get('folAt')}}, open(out, 'w'), separators=(',', ':'))
+    json.dump({'at': d.get('folAt', now), 'v': {r['id']: r['fol'] for r in d['res'] if r.get('fol') and r.get('folAt')},
+               'b': {r['id']: r['fol0'] for r in d['res'] if r.get('fol0')}}, open(out, 'w'), separators=(',', ':'))
     print('ok', out)
 
 
