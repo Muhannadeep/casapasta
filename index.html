@@ -230,7 +230,7 @@ const ST={done:['تم النشر','ok'],wait:['بانتظار النشر','wait'
 const stOf=r=>r.st==='done'||r.st==='no'?r.st:(r.st==='wait'||r.st==='late'?'wait':(N(r.views)||N(r.reach)?'done':'wait'));
 const hasOut=d=>(d.res||[]).some(r=>stOf(r)==='done');
 const dKey=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const tAr=t=>{const d=new Date(t),k=dKey(t);const hm=d.toLocaleTimeString('ar-SA-u-nu-latn',{hour:'numeric',minute:'2-digit'});return (k===dKey(Date.now())?'اليوم':k===dKey(Date.now()-864e5)?'أمس':d.toLocaleDateString('ar-SA-u-nu-latn',{day:'numeric',month:'long'}))+' '+hm};
+const tAr=t=>{const d=new Date(t),k=dKey(t);const hm='\u2066'+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})+'\u2069';return (k===dKey(Date.now())?'اليوم':k===dKey(Date.now()-864e5)?'أمس':d.toLocaleDateString('ar-SA-u-nu-latn',{day:'numeric',month:'long'}))+' '+hm};
 const folHTML=(r,on)=>{const f=N(r.fol),f0=N(r.fol0);if(!f)return '';const g=f-f0;return `<div class="kfol"><span><i class="fa-solid fa-users" aria-hidden="true"></i> <b>${fmt(f)}</b> متابع</span>${on&&f0?`<em class="${g>0?'up':''}">${g>0?`<b dir="ltr">+${g.toLocaleString('en-US')}</b> متابع منذ الإعلان`:g<0?`<b dir="ltr">-${(-g).toLocaleString('en-US')}</b> متابع منذ الإعلان`:'بدون تغيير منذ الإعلان'}</em>`:''}</div>`};
 const engOf=r=>N(r.likes)+N(r.comments)+N(r.shares)+N(r.saves);
 function ring(v,goal){const f=Math.min(1,v/goal),R=62,C=2*Math.PI*R;return `<svg width="150" height="150" viewBox="0 0 160 160" role="img" aria-label="وصلنا ${Math.round(v/goal*100)}% من الهدف"><circle r="${R}" cx="80" cy="80" fill="none" stroke="#EEF1F5" stroke-width="16"/><circle r="${R}" cx="80" cy="80" fill="none" stroke="var(--brand)" stroke-width="16" stroke-linecap="round" stroke-dasharray="${f*C} ${C}" transform="rotate(-90 80 80)"/><text x="80" y="76" text-anchor="middle" style="font:700 28px var(--disp);fill:#0E1A2B">${Math.round(v/goal*100)}%</text><text x="80" y="100" text-anchor="middle" style="font:12px var(--txt);fill:#5B6778">من الهدف</text></svg>`}
@@ -342,7 +342,7 @@ document.addEventListener('error',e=>{const im=e.target;if(im.tagName!=='IMG'||!
 fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(render).catch(()=>{document.getElementById('app').innerHTML='<p class="msg">ما قدرنا نفتح الصفحة، حدّثها بعد شوي.</p>'});
 
 function tickClock(){const n=new Date(),t=document.getElementById('ctime'),dd=document.getElementById('cdate');if(!t)return;
-t.textContent=n.toLocaleTimeString('ar-SA-u-nu-latn',{hour:'numeric',minute:'2-digit',second:'2-digit',timeZone:'Asia/Riyadh'});
+t.textContent=n.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',second:'2-digit',timeZone:'Asia/Riyadh'});
 dd.textContent=n.toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{weekday:'long',year:'numeric',month:'long',day:'numeric',timeZone:'Asia/Riyadh'});}
 setInterval(tickClock,1000);
 </script>
