@@ -116,8 +116,9 @@ function phones(rows,IM){const row=document.querySelector('#o-ads .phrow');if(!r
 const acc=x=>safe(Object.values(x?.links||{}).find(u=>/^https:/.test(u))).split('?')[0];
 const plat=u=>/instagram/.test(u)?'instagram':'tiktok';
 function face(node,u,n){if(!node||!u)return;const a=el(`<a class="fx-face" href="${esc(u)}" target="_blank" rel="noopener" aria-label="افتح حساب ${esc(n)}" title="افتح الحساب"><i class="fa-brands fa-${plat(u)}" aria-hidden="true"></i></a>`);node.before(a);a.prepend(node)}
+function name(h,u,n){if(!h||!u)return;const t=[...h.childNodes].find(x=>x.nodeType===3&&x.data.trim());if(!t)return;const a=el(`<a class="fx-name" href="${esc(u)}" target="_blank" rel="noopener" title="افتح حساب ${esc(n)}"></a>`);t.before(a);a.append(t)}
 function faces(rows,P,IM){const by={};rows.forEach(r=>by[r.id]=r);
-  document.querySelectorAll('.kc[data-id]').forEach(k=>{const r=by[k.dataset.id];if(r)face(k.querySelector('.kav'),acc(IM[r.id]),r.n)});
+  document.querySelectorAll('.kc[data-id]').forEach(k=>{const r=by[k.dataset.id];if(!r)return;const u=acc(IM[r.id]);face(k.querySelector('.kav'),u,r.n);name(k.querySelector('.kbd h3'),u,r.n)});
   const pods=document.querySelectorAll('.cpod'),so=[(a,b)=>N(b.views)-N(a.views),(a,b)=>engOf(b)-engOf(a)];
   pods.forEach((p,j)=>{const t=[...P].sort(so[j]);[0,1,2].forEach(i=>{const r=t[i];if(r)face(p.querySelector(`.cpd${i+1} .cph`),acc(IM[r.id]),r.n)})})}
 
